@@ -1,0 +1,553 @@
+{
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "blood_ddr_linked_plat": {
+    "est": 2.9989,
+    "ci_lo": 2.3309,
+    "ci_hi": 3.8584,
+    "coef": 1.0982,
+    "se": 0.1286,
+    "p": 1.3242e-17
+  },
+  "blood_ddr_linked_alk": {
+    "est": 2.66,
+    "ci_lo": 1.9282,
+    "ci_hi": 3.6693,
+    "coef": 0.9783,
+    "se": 0.1641,
+    "p": 2.517e-09
+  },
+  "tissue_pen_any_age10y": {
+    "est": 1.8548,
+    "ci_lo": 1.6789,
+    "ci_hi": 2.0492,
+    "coef": 0.6178,
+    "se": 0.0508,
+    "p": 5.5181e-34
+  },
+  "tissue_pen_cls_plat": {
+    "est": 0.8629,
+    "ci_lo": 0.644,
+    "ci_hi": 1.1563,
+    "coef": -0.1474,
+    "se": 0.1493,
+    "p": 0.3235
+  },
+  "tissue_pen_ddr_age10y": {
+    "est": 2.0721,
+    "ci_lo": 1.5886,
+    "ci_hi": 2.7027,
+    "coef": 0.7286,
+    "se": 0.1356,
+    "p": 7.6783e-08
+  },
+  "tissue_pen_ddr_plat": {
+    "est": 3.3738,
+    "ci_lo": 1.7791,
+    "ci_hi": 6.398,
+    "coef": 1.2161,
+    "se": 0.3265,
+    "p": 0.0002
+  },
+  "tissue_pen_ddr_alk": {
+    "est": 2.6179,
+    "ci_lo": 1.0834,
+    "ci_hi": 6.326,
+    "coef": 0.9624,
+    "se": 0.4502,
+    "p": 0.0325
+  },
+  "tissue_pen_ddr_xrt": {
+    "est": 1.6684,
+    "ci_lo": 0.925,
+    "ci_hi": 3.0092,
+    "coef": 0.5118,
+    "se": 0.3009,
+    "p": 0.089
+  },
+  "tissue_pen_ddr_poisson_plat": {
+    "est": 3.3102,
+    "ci_lo": 1.7243,
+    "ci_hi": 6.3548,
+    "coef": 1.197,
+    "se": 0.3328,
+    "p": 0.0003
+  },
+  "tissue_pen_ddr_doct_plat": {
+    "est": 2.9275,
+    "ci_lo": 1.5185,
+    "ci_hi": 5.6437,
+    "coef": 1.0741,
+    "se": 0.3349,
+    "p": 0.0013
+  },
+  "tissue_pen_ddr_doct_alk": {
+    "est": 1.504,
+    "ci_lo": 0.4379,
+    "ci_hi": 5.1652,
+    "coef": 0.4081,
+    "se": 0.6295,
+    "p": 0.5168
+  },
+  "carrier_ddr_cond_plat": {
+    "est": 1.3327,
+    "ci_lo": 0.6597,
+    "ci_hi": 2.6922,
+    "coef": 0.2872,
+    "se": 0.3587,
+    "p": 0.4233
+  },
+  "carrier_ddr_cond_alk": {
+    "est": 1.3192,
+    "ci_lo": 0.5041,
+    "ci_hi": 3.4526,
+    "coef": 0.277,
+    "se": 0.4909,
+    "p": 0.5725
+  },
+  "tissue_pen_tier1_plat": {
+    "est": 4.0275,
+    "ci_lo": 1.8069,
+    "ci_hi": 8.9772,
+    "coef": 1.3931,
+    "se": 0.409,
+    "p": 0.0007
+  },
+  "carrier_pen_purity10": {
+    "est": 0.922,
+    "ci_lo": 0.8656,
+    "ci_hi": 0.982,
+    "coef": -0.0812,
+    "se": 0.0322,
+    "p": 0.0117
+  },
+  "blood_cls_plat": {
+    "est": 1.0676,
+    "ci_lo": 0.9036,
+    "ci_hi": 1.2613,
+    "coef": 0.0654,
+    "se": 0.0851,
+    "p": 0.4424
+  },
+  "blood_ddr_plat": {
+    "est": 2.2959,
+    "ci_lo": 1.7194,
+    "ci_hi": 3.0656,
+    "coef": 0.8311,
+    "se": 0.1475,
+    "p": 1.7654e-08
+  },
+  "blood_ddr_xrt": {
+    "est": 1.8689,
+    "ci_lo": 1.4724,
+    "ci_hi": 2.3721,
+    "coef": 0.6253,
+    "se": 0.1216,
+    "p": 2.7416e-07
+  },
+  "blood_ddr_poisson_plat": {
+    "est": 2.1475,
+    "ci_lo": 1.6431,
+    "ci_hi": 2.8067,
+    "coef": 0.7643,
+    "se": 0.1366,
+    "p": 2.2e-08
+  },
+  "blood_ddr_carbo": {
+    "est": 2.5492,
+    "ci_lo": 1.8928,
+    "ci_hi": 3.4331,
+    "coef": 0.9358,
+    "se": 0.1519,
+    "p": 7.2314e-10
+  },
+  "blood_ddr_oxali": {
+    "est": 2.2609,
+    "ci_lo": 1.5176,
+    "ci_hi": 3.3682,
+    "coef": 0.8158,
+    "se": 0.2034,
+    "p": 0.0001
+  },
+  "blood_ddr_cis": {
+    "est": 1.7924,
+    "ci_lo": 1.3055,
+    "ci_hi": 2.4608,
+    "coef": 0.5835,
+    "se": 0.1617,
+    "p": 0.0003
+  },
+  "blood_ddr_xrt_t3": {
+    "est": 2.5689,
+    "ci_lo": 1.8288,
+    "ci_hi": 3.6084,
+    "coef": 0.9435,
+    "se": 0.1734,
+    "p": 5.2733e-08
+  },
+  "plasma_wbc_wilson": {
+    "Jensen_PMC7645740__Patient_Any_CH": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 18.8,
+        "ci_lo": 11.4,
+        "ci_hi": 29.6
+      },
+      "ch_of_reportable": {
+        "pct": 18.8,
+        "ci_lo": 11.4,
+        "ci_hi": 29.6
+      }
+    },
+    "Jensen_PMC7645740__Patient_PARPi_CH": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 10.1,
+        "ci_lo": 5,
+        "ci_hi": 19.5
+      },
+      "ch_of_reportable": {
+        "pct": 10.1,
+        "ci_lo": 5,
+        "ci_hi": 19.5
+      }
+    },
+    "Jensen_PMC7645740__Variant_PARPi_Genes": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 47.1,
+        "ci_lo": 26.2,
+        "ci_hi": 69
+      },
+      "ch_of_reportable": {
+        "pct": 34.8,
+        "ci_lo": 18.8,
+        "ci_hi": 55.1
+      }
+    },
+    "Magee_PMC12209822__DNMT3A": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 92.9,
+        "ci_lo": 92,
+        "ci_hi": 93.6
+      },
+      "ch_of_reportable": {
+        "pct": 92.9,
+        "ci_lo": 92,
+        "ci_hi": 93.6
+      }
+    },
+    "Magee_VF2__DNMT3A": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 98.3,
+        "ci_lo": 97.5,
+        "ci_hi": 98.9
+      },
+      "ch_of_reportable": {
+        "pct": 98.3,
+        "ci_lo": 97.5,
+        "ci_hi": 98.9
+      }
+    },
+    "Magee_PMC12209822__TET2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 89.7,
+        "ci_lo": 88.2,
+        "ci_hi": 91.1
+      },
+      "ch_of_reportable": {
+        "pct": 89.7,
+        "ci_lo": 88.2,
+        "ci_hi": 91
+      }
+    },
+    "Magee_VF2__TET2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 94,
+        "ci_lo": 91.8,
+        "ci_hi": 95.7
+      },
+      "ch_of_reportable": {
+        "pct": 93.8,
+        "ci_lo": 91.6,
+        "ci_hi": 95.5
+      }
+    },
+    "Magee_PMC12209822__ASXL1": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 87.3,
+        "ci_lo": 85.2,
+        "ci_hi": 89.2
+      },
+      "ch_of_reportable": {
+        "pct": 87.3,
+        "ci_lo": 85.2,
+        "ci_hi": 89.2
+      }
+    },
+    "Magee_VF2__ASXL1": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 90.2,
+        "ci_lo": 86.5,
+        "ci_hi": 93
+      },
+      "ch_of_reportable": {
+        "pct": 90.2,
+        "ci_lo": 86.5,
+        "ci_hi": 93
+      }
+    },
+    "Magee_PMC12209822__PPM1D": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 81.8,
+        "ci_lo": 78.4,
+        "ci_hi": 84.8
+      },
+      "ch_of_reportable": {
+        "pct": 79.9,
+        "ci_lo": 76.4,
+        "ci_hi": 82.9
+      }
+    },
+    "Magee_VF2__PPM1D": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 84.4,
+        "ci_lo": 81.1,
+        "ci_hi": 87.2
+      },
+      "ch_of_reportable": {
+        "pct": 82.3,
+        "ci_lo": 78.9,
+        "ci_hi": 85.2
+      }
+    },
+    "Magee_PMC12209822__TP53": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 18.6,
+        "ci_lo": 17.7,
+        "ci_hi": 19.5
+      },
+      "ch_of_reportable": {
+        "pct": 18.4,
+        "ci_lo": 17.5,
+        "ci_hi": 19.3
+      }
+    },
+    "Magee_VF2__TP53": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 7.4,
+        "ci_lo": 6.7,
+        "ci_hi": 8.3
+      },
+      "ch_of_reportable": {
+        "pct": 7.3,
+        "ci_lo": 6.6,
+        "ci_hi": 8.1
+      }
+    },
+    "Magee_PMC12209822__CHEK2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 76,
+        "ci_lo": 70.9,
+        "ci_hi": 80.4
+      },
+      "ch_of_reportable": {
+        "pct": 37.9,
+        "ci_lo": 34.1,
+        "ci_hi": 41.8
+      }
+    },
+    "Magee_VF2__CHEK2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 86.7,
+        "ci_lo": 77.8,
+        "ci_hi": 92.4
+      },
+      "ch_of_reportable": {
+        "pct": 18.5,
+        "ci_lo": 15,
+        "ci_hi": 22.7
+      }
+    },
+    "Magee_PMC12209822__ATM": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 46.2,
+        "ci_lo": 41.8,
+        "ci_hi": 50.6
+      },
+      "ch_of_reportable": {
+        "pct": 20.1,
+        "ci_lo": 17.9,
+        "ci_hi": 22.5
+      }
+    },
+    "Magee_VF2__ATM": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 31,
+        "ci_lo": 24.9,
+        "ci_hi": 37.7
+      },
+      "ch_of_reportable": {
+        "pct": 7.3,
+        "ci_lo": 5.7,
+        "ci_hi": 9.2
+      }
+    },
+    "Magee_PMC12209822__BRCA2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 66.5,
+        "ci_lo": 63.8,
+        "ci_hi": 69
+      },
+      "ch_of_reportable": {
+        "pct": 39,
+        "ci_lo": 36.9,
+        "ci_hi": 41.1
+      }
+    },
+    "Magee_VF2__BRCA2": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 79.5,
+        "ci_lo": 76.7,
+        "ci_hi": 82
+      },
+      "ch_of_reportable": {
+        "pct": 39.6,
+        "ci_lo": 37.3,
+        "ci_hi": 41.9
+      }
+    },
+    "Magee_PMC12209822__BRCA1": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 58.6,
+        "ci_lo": 53.7,
+        "ci_hi": 63.4
+      },
+      "ch_of_reportable": {
+        "pct": 27.4,
+        "ci_lo": 24.5,
+        "ci_hi": 30.5
+      }
+    },
+    "Magee_VF2__BRCA1": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 3.6,
+        "ci_lo": 1,
+        "ci_hi": 12.3
+      },
+      "ch_of_reportable": {
+        "pct": 0.4,
+        "ci_lo": 0.1,
+        "ci_hi": 1.4
+      }
+    },
+    "Magee_PMC12209822__KRAS": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 2.1,
+        "ci_lo": 1.6,
+        "ci_hi": 2.9
+      },
+      "ch_of_reportable": {
+        "pct": 2.1,
+        "ci_lo": 1.5,
+        "ci_hi": 2.8
+      }
+    },
+    "Magee_VF2__KRAS": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 0.6,
+        "ci_lo": 0.3,
+        "ci_hi": 1.1
+      },
+      "ch_of_reportable": {
+        "pct": 0.6,
+        "ci_lo": 0.3,
+        "ci_hi": 1.1
+      }
+    },
+    "Magee_PMC12209822__BRAF": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 6.1,
+        "ci_lo": 4.3,
+        "ci_hi": 8.6
+      },
+      "ch_of_reportable": {
+        "pct": 5.8,
+        "ci_lo": 4.1,
+        "ci_hi": 8.2
+      }
+    },
+    "Magee_VF2__BRAF": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 0.9,
+        "ci_lo": 0.3,
+        "ci_hi": 2.8
+      },
+      "ch_of_reportable": {
+        "pct": 0.9,
+        "ci_lo": 0.3,
+        "ci_hi": 2.5
+      }
+    },
+    "Magee_PMC12209822__EGFR": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 2.6,
+        "ci_lo": 1.4,
+        "ci_hi": 4.5
+      },
+      "ch_of_reportable": {
+        "pct": 2.1,
+        "ci_lo": 1.2,
+        "ci_hi": 3.7
+      }
+    },
+    "Magee_VF2__EGFR": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 1.6,
+        "ci_lo": 0.6,
+        "ci_hi": 4.2
+      },
+      "ch_of_reportable": {
+        "pct": 1.2,
+        "ci_lo": 0.5,
+        "ci_hi": 3
+      }
+    },
+    "Magee_PMC12209822__ALL_REPORTABLE_PANEL": {
+      "monotonicity_pass": true,
+      "ch_of_somatic": {
+        "pct": 27.8,
+        "ci_lo": 27.4,
+        "ci_hi": 28.3
+      },
+      "ch_of_reportable": {
+        "pct": 20.5,
+        "ci_lo": 20.2,
+        "ci_hi": 20.8
+      }
+    }
+  }
+}

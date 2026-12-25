@@ -1,0 +1,47 @@
+{
+  "total_files": 8,
+  "code_files": 5,
+  "results_files": 3,
+  "files": [
+    {
+      "path": "code/01_download_full_data.py",
+      "bytes": 16750,
+      "sha256": "ff6038b5ae8dc35e5c8a7253ebed376de0ffa90b06cac675f9e1b1037e2f83fb"
+    },
+    {
+      "path": "code/02_analyze_p18.py",
+      "bytes": 61784,
+      "sha256": "e5848fecbd86888f56218b36828896f312ddbc7ec9921a74b2d0f435f6bc1dc3"
+    },
+    {
+      "path": "code/02b_r_p18_verify.R",
+      "bytes": 7219,
+      "sha256": "d13c6d1c2c0f2e8e3bcc23c8de57f098d0c79fa32557ee9b093e04c03cc561d7"
+    },
+    {
+      "path": "code/02c_merge_r_parity.py",
+      "bytes": 6395,
+      "sha256": "0c36bfcf17ad385f9dac59d07a11715798e37cecb2b2407a52fce56d092b77c5"
+    },
+    {
+      "path": "code/04_make_figures.py",
+      "bytes": 27437,
+      "sha256": "3ceeb4e2064863a0297426b93ed0742a3336293b3a2daaa241a775c9d48e3c1e"
+    },
+    {
+      "path": "results/master_results.json",
+      "bytes": 204410,
+      "sha256": "2be18e2648311be6f1d9bd62b8be49433515a27827804e944466cfc5cb923c43"
+    },
+    {
+      "path": "results/plasma_wbc_benchmarks.csv",
+      "bytes": 1129,
+      "sha256": "ab8d6095f904d9fd55849d4783bf05b868bf4c9c2720344a396921a98599b148"
+    },
+    {
+      "path": "results/r_p18_verification.json",
+      "bytes": 11062,
+      "sha256": "a0925067a13e403e200264b4406d79edfbe80fa64fcfe8c6fd332f3d04e8e331"
+    }
+  ]
+}
