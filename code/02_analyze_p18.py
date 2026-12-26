@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Article 64 (Final Analysis Engine) — Post-Arbitration Surgical Analysis Engine.
-Incorporates ALL 16 adopted Route A (DeepSeek Max) & Route B (GPT-6.3 Astra Max) forensic fixes:
+Article 64 (v3.2 Rev 1 — Genome Medicine) — Post-Arbitration Surgical Analysis Engine.
+Incorporates ALL 16 adopted Route A (DeepSeek Max) & Route B (independent peer audit) forensic fixes:
   1. Strict per-variant joint paired-BAM thresholds ((t_vaf >= thr) & (TUMOR_ALT >= min_alt)) before .any()
   2. Explicit IMPACT-341 exclusion from PPM1D denominators (N = 38,791 covered matched pairs) + non-341 DDR sensitivity
   3. Accurate estimand separation: primary observed tissue threshold crossing & NND, reconstructed patient-gene CH
@@ -133,6 +133,42 @@ def wilson_pct_dict(k: int, n: int, dec: int = 2) -> dict[str, Any]:
         "pct": round(100.0 * p, dec),
         "ci_lo": round(100.0 * lo, dec),
         "ci_hi": round(100.0 * hi, dec),
+    }
+
+
+def patient_ratio_ci_dict(n11: int, n10: int, n01: int, dec: int = 2) -> dict[str, Any]:
+    """Patient-level ratio 95% CI for R = k_pen / (k_pen + k_som) preserving dual-indicator overlap n11.
+
+    Uses Taylor-linearized patient-level variance Var(R) = [n10(1-R)^2 + n01*R^2 + n11(1-2R)^2] / (k_pen+k_som)^2
+    transformed on the logit scale when k_pen > 0 and k_som > 0. At zero-event boundaries (k_pen == 0 or
+    k_som == 0, where n11 == 0 identically with zero patient overlap), falls back to exact Wilson score CI.
+    """
+    kp = int(n11 + n10)
+    ks = int(n11 + n01)
+    denom = kp + ks
+    if denom <= 0:
+        return {"k": 0, "n": 0, "n11": 0, "pct": None, "ci_lo": None, "ci_hi": None, "method": "none"}
+    if kp == 0 or ks == 0:
+        d = wilson_pct_dict(kp, denom, dec=dec)
+        d["n11"] = int(n11)
+        d["method"] = "wilson_zero_overlap_boundary"
+        return d
+    r = kp / denom
+    var_r = (n10 * (1.0 - r) ** 2 + n01 * (r ** 2) + n11 * (1.0 - 2.0 * r) ** 2) / (denom ** 2)
+    se_r = math.sqrt(max(0.0, var_r))
+    z = 1.959963984540054
+    se_logit = se_r / (r * (1.0 - r))
+    logit_r = math.log(r / (1.0 - r))
+    lo = 1.0 / (1.0 + math.exp(-(logit_r - z * se_logit)))
+    hi = 1.0 / (1.0 + math.exp(-(logit_r + z * se_logit)))
+    return {
+        "k": kp,
+        "n": denom,
+        "n11": int(n11),
+        "pct": round(100.0 * r, dec),
+        "ci_lo": round(100.0 * max(0.0, lo), dec),
+        "ci_hi": round(100.0 * min(1.0, hi), dec),
+        "method": "patient_level_delta_logit",
     }
 
 
@@ -463,7 +499,7 @@ def compute_empirical_plasma_benchmarks() -> dict[str, Any]:
 
 def main() -> None:
     print("=========================================================================")
-    print("Article 64 (final Rev 1) — Post-Arbitration Surgical Audit Engine")
+    print("Article 64 (v3.2 Rev 1) — Post-Arbitration Surgical Audit Engine")
     print("=========================================================================")
 
     ch23_cp, ch23_cs, ch23_mut = load_cohort_bundle("msk_ch_2023")
@@ -474,10 +510,6 @@ def main() -> None:
     pc_cp, pc_cs, pc_mut = load_cohort_bundle("pancan_pcawg_2020")
     um_cp, um_cs, um_mut = load_cohort_bundle("metastatic_solid_tumors_mich_2017")
     pg_cp, pg_cs, pg_mut = load_cohort_bundle("pog570_bcgsc_2020")
-
-    tcga_abs = pd.read_csv(RAW_DIR / "tcga_pancan_2018/tcga_absolute_purity_ploidy.tsv", sep="\t", low_memory=False)
-    tcga_abs = tcga_abs.drop_duplicates("array")[["array", "purity"]].rename(columns={"array": "SAMPLE_ID", "purity": "PURITY"})
-    tcga_cs = tcga_cs.merge(tcga_abs, on="SAMPLE_ID", how="left")
 
     ch23_pt, _ = build_patient_gene_matrix(ch23_cp, ch23_cs, ch23_mut, "MSK_CH_2023", exclude_heme=False)
     ch20_pt, _ = build_patient_gene_matrix(ch20_cp, ch20_cs, ch20_mut, "MSK_CH_2020", exclude_heme=False)
@@ -647,6 +679,7 @@ def main() -> None:
             "somatic_prevalence": wilson_pct_dict(k_som, n_el, dec=2),
             "n_cooccurring_pen2_and_somatic": len(p_pen2 & p_som),
             "reconstructed_ch_attribution_vaf2": wilson_pct_dict(k_pen2, k_pen2 + k_som, dec=2),
+            "reconstructed_ch_attribution_vaf2_patient_ratio": patient_ratio_ci_dict(len(p_pen2 & p_som), len(p_pen2 - p_som), len(p_som - p_pen2), dec=2),
             "patient_exclusive_attribution_vaf2": wilson_pct_dict(len(p_pen2 - p_som), len(p_pen2 | p_som), dec=2),
             "harmonized_variant_vaf5_ch_share": wilson_pct_dict(v_ch5, v_ch5 + v_sm5, dec=2),
             "tissue_nnd_vaf2": nnd_with_ci(k_pen2, n_el),
@@ -689,23 +722,36 @@ def main() -> None:
         lineage_tissue[lin] = {"n_matched": len(lin_ids), "genes": {}}
         for g in CHIP_7:
             elig_l = lin_ids & ov_ppm1d_covered if g == "PPM1D" else lin_ids
-            kp = int(ve_l[(ve_l["GENE"] == g) & ve_l["joint_vaf2_alt5"] & ve_l["PATIENT_ID"].isin(elig_l)]["PATIENT_ID"].nunique())
-            ks = int(ms_l[(ms_l["GENE"] == g) & ms_l["PATIENT_ID"].isin(elig_l)]["PATIENT_ID"].nunique())
-            lineage_tissue[lin]["genes"][g] = {"k_pen2": kp, "k_som": ks, "n_eligible": len(elig_l), "attribution_vaf2": wilson_pct_dict(kp, kp + ks, dec=1)}
+            p_pen_l = set(ve_l[(ve_l["GENE"] == g) & ve_l["joint_vaf2_alt5"] & ve_l["PATIENT_ID"].isin(elig_l)]["PATIENT_ID"])
+            p_som_l = set(ms_l[(ms_l["GENE"] == g) & ms_l["PATIENT_ID"].isin(elig_l)]["PATIENT_ID"])
+            kp = len(p_pen_l)
+            ks = len(p_som_l)
+            n11_l = len(p_pen_l & p_som_l)
+            lineage_tissue[lin]["genes"][g] = {
+                "k_pen2": kp,
+                "k_som": ks,
+                "n_cooccurring": n11_l,
+                "n_eligible": len(elig_l),
+                "attribution_vaf2": wilson_pct_dict(kp, kp + ks, dec=2),
+                "attribution_vaf2_patient_ratio": patient_ratio_ci_dict(n11_l, len(p_pen_l - p_som_l), len(p_som_l - p_pen_l), dec=2),
+            }
     assert sum(v["n_matched"] for v in lineage_tissue.values()) == len(ch23_m50_ov)
 
-    # VAF >= 5% Band Overlap Decay (labeled 5–10%, 10–20%, >=20% per GPT #15)
+    # Harmonized VAF >= 5% & ALT >= 8 Band Overlap Decay (bands sum exactly to Table 1 harmonized VAF>=5% & ALT>=8 share!)
     vaf_bands_ge5 = [("5-10%", 0.05, 0.10), ("10-20%", 0.10, 0.20), ("≥20%", 0.20, 1.01)]
     vaf_overlap = {}
     for g in CHIP_7:
         elig_ids = ov_ppm1d_covered if g == "PPM1D" else ch23_m50_ov
-        ch_g = ve7_ov[(ve7_ov["GENE"] == g) & ve7_ov["joint_vaf2_alt5"] & ve7_ov["PATIENT_ID"].isin(elig_ids)]
-        sm_g = m50_ns[(m50_ns["GENE"] == g) & (m50_ns["t_vaf"] >= 0.02) & (m50_ns["TUMOR_ALT"] >= 5) & m50_ns["PATIENT_ID"].isin(elig_ids)]
+        ch_g = ve7_ov[(ve7_ov["GENE"] == g) & ve7_ov["joint_vaf5_alt8"] & ve7_ov["PATIENT_ID"].isin(elig_ids)]
+        sm_g = m50_ns[(m50_ns["GENE"] == g) & m50_ns["harm_vaf5_alt8"] & m50_ns["PATIENT_ID"].isin(elig_ids)]
         bands_out = {}
         for blbl, vlo, vhi in vaf_bands_ge5:
             k_ch = int(((ch_g["t_vaf"] >= vlo) & (ch_g["t_vaf"] < vhi)).sum())
             k_sm = int(((sm_g["t_vaf"] >= vlo) & (sm_g["t_vaf"] < vhi)).sum())
             bands_out[blbl] = {"k_chip_in_tumor": k_ch, "k_true_somatic": k_sm, **wilson_pct_dict(k_ch, k_ch + k_sm, dec=1)}
+        # Assert exact band sum == harmonized VAF>=5% & ALT>=8 pooled counts
+        assert sum(b["k_chip_in_tumor"] for b in bands_out.values()) == same_patient_tissue["by_gene"][g]["harmonized_variant_vaf5_ch_share"]["k"]
+        assert sum(b["n"] for b in bands_out.values()) == same_patient_tissue["by_gene"][g]["harmonized_variant_vaf5_ch_share"]["n"]
         ch_lp = ve7_ov[(ve7_ov["GENE"] == g) & (ve7_ov["m50_purity"] < 0.30) & ve7_ov["PATIENT_ID"].isin(elig_ids)]
         ch_hp = ve7_ov[(ve7_ov["GENE"] == g) & (ve7_ov["m50_purity"] >= 0.50) & ve7_ov["PATIENT_ID"].isin(elig_ids)]
         lp_pts, hp_pts = ch_lp["PATIENT_ID"].nunique(), ch_hp["PATIENT_ID"].nunique()
@@ -761,16 +807,43 @@ def main() -> None:
     t_link["pen_ddr_vaf2"] = t_link["PATIENT_ID"].isin(pen_ddr_2).astype(int)
     t_link["pen_tier1_vaf2"] = t_link["PATIENT_ID"].isin(pen_t1_2).astype(int)
     t_link["purity_10pct"] = t_link["PATIENT_ID"].map(m50_pur_map) * 10.0
+    max_nvaf_any = ve7.groupby("PATIENT_ID")["n_vaf"].max().to_dict()
+    max_nvaf_ddr = ve7[ve7["GENE"].isin(DDR_CH)].groupby("PATIENT_ID")["n_vaf"].max().to_dict()
+    t_link["max_nvaf_any_10pct"] = t_link["PATIENT_ID"].map(max_nvaf_any) * 10.0
+    t_link["max_nvaf_ddr_10pct"] = t_link["PATIENT_ID"].map(max_nvaf_ddr) * 10.0
 
     tissue_covs = ["age_10y", "is_male", "tx_platinum", "tx_xrt", "tx_alkylating"]
-    t_cc = t_link[(t_link["lineage"] != "Missing_Cancer_Type")].dropna(subset=tissue_covs + ["lin_grp"]).copy()
+    t_nl = t_link[(t_link["lineage"] != "Missing_Cancer_Type")].copy()
+    t_cc = t_nl.dropna(subset=tissue_covs + ["lin_grp"]).copy()
     t_cc_doc = t_cc[t_cc["TREATMENT_STATUS"].isin(["Untreated", "Treated"])].copy()
     t_cc_no341 = t_cc[t_cc["PATIENT_ID"].isin(ch23_no341_ids)].copy()
     t_car_ddr = t_cc[t_cc["ch23_blood_ddr"] == 1].copy()
+    t_car_ddr_no341 = t_car_ddr[t_car_ddr["PATIENT_ID"].isin(ch23_no341_ids)].copy()
     t_car_pur = t_cc[t_cc["ch23_blood_chip7"] == 1].dropna(subset=["purity_10pct"]).copy()
     t_car_pur_single = t_car_pur[t_car_pur["PATIENT_ID"].isin(m50_single_spec_ids)].copy()
 
     tissue_models = {
+        "cohort_flow": {
+            "parent_ch23_ch20_intersection": int(len(t_link)),
+            "excluded_missing_lineage": int(len(t_link) - len(t_nl)),
+            "after_nonmissing_lineage": int(len(t_nl)),
+            "excluded_missing_covariates": int(len(t_nl) - len(t_cc)),
+            "complete_case_n": int(len(t_cc)),
+            "complete_case_treatment_status_counts": {str(k): int(v) for k, v in t_cc["TREATMENT_STATUS"].fillna("Missing").value_counts().items()},
+            "documented_tx_n": int(len(t_cc_doc)),
+            "documented_tx_excluded_unknown": int(len(t_cc) - len(t_cc_doc)),
+            "documented_tx_in_triple_matched": int(t_cc_doc["PATIENT_ID"].isin(p_m50).sum()),
+            "documented_tx_not_in_m50k": int((~t_cc_doc["PATIENT_ID"].isin(p_m50)).sum()),
+            "non_impact341_n": int(len(t_cc_no341)),
+            "impact341_excluded_in_complete_case": int(len(t_cc) - len(t_cc_no341)),
+            "carrier_ddr_n": int(len(t_car_ddr)),
+            "carrier_ddr_non_impact341_n": int(len(t_car_ddr_no341)),
+            "carrier_any_chip7_in_complete_case": int((t_cc["ch23_blood_chip7"] == 1).sum()),
+            "carrier_purity_n": int(len(t_car_pur)),
+            "carrier_purity_missing_or_non_m50k": int((t_cc["ch23_blood_chip7"] == 1).sum() - len(t_car_pur)),
+            "carrier_purity_single_specimen_n": int(len(t_car_pur_single)),
+            "purity_source_field": "MSK-IMPACT-50K clinical_sample.tsv TUMOR_PURITY (first listed specimen per patient)",
+        },
         "blood_ddr_carriage_in_linked_logit": fit_unpenalized_glm(t_cc, "ch23_blood_ddr", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
         "pen_any_chip7_logit": fit_unpenalized_glm(t_cc, "pen_chip7_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
         "pen_classic_logit": fit_unpenalized_glm(t_cc, "pen_classic_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
@@ -779,9 +852,12 @@ def main() -> None:
         "pen_ddr_doc_tx_sens_logit": fit_unpenalized_glm(t_cc_doc, "pen_ddr_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
         "pen_ddr_non341_sens_logit": fit_unpenalized_glm(t_cc_no341, "pen_ddr_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
         "carrier_ddr_conditional_detect_logit": fit_unpenalized_glm(t_car_ddr, "pen_ddr_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
+        "carrier_ddr_conditional_non341_sens_logit": fit_unpenalized_glm(t_car_ddr_no341, "pen_ddr_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
+        "carrier_ddr_conditional_blood_vaf_sens_logit": fit_unpenalized_glm(t_car_ddr.dropna(subset=["max_nvaf_ddr_10pct"]), "pen_ddr_vaf2", tissue_covs + ["max_nvaf_ddr_10pct"], extra_dummies=["lin_grp"], family="binomial"),
         "pen_tier1_logit": fit_unpenalized_glm(t_cc, "pen_tier1_vaf2", tissue_covs, extra_dummies=["lin_grp"], family="binomial"),
         "carrier_conditional_pen_purity_logit": fit_unpenalized_glm(t_car_pur, "pen_chip7_vaf2", tissue_covs + ["purity_10pct"], extra_dummies=["lin_grp"], family="binomial"),
         "carrier_conditional_pen_purity_single_spec_logit": fit_unpenalized_glm(t_car_pur_single, "pen_chip7_vaf2", tissue_covs + ["purity_10pct"], extra_dummies=["lin_grp"], family="binomial"),
+        "carrier_conditional_pen_purity_blood_vaf_sens_logit": fit_unpenalized_glm(t_car_pur.dropna(subset=["max_nvaf_any_10pct"]), "pen_chip7_vaf2", tissue_covs + ["purity_10pct", "max_nvaf_any_10pct"], extra_dummies=["lin_grp"], family="binomial"),
     }
     print(f"\n[MECHANISTIC DECOMPOSITION: N={len(t_cc):,} (DocTx={len(t_cc_doc):,}, DDR Carriers={len(t_car_ddr):,}, Purity Carriers={len(t_car_pur):,})]")
     for k in ("blood_ddr_carriage_in_linked_logit", "pen_ddr_logit", "pen_ddr_doc_tx_sens_logit", "carrier_ddr_conditional_detect_logit", "carrier_conditional_pen_purity_logit"):
@@ -889,16 +965,22 @@ def main() -> None:
         gdf["popmax_af"] = gdf[anc_cols].apply(pd.to_numeric, errors="coerce").max(axis=1, skipna=True)
         prot_max_af = gdf.groupby("prot_short")["AF_PASS"].max().to_dict()
         prot_max_popmax = gdf.groupby("prot_short")["popmax_af"].max().to_dict()
+        prot_min_popmax = gdf.groupby("prot_short")["popmax_af"].min().to_dict()
+        prot_counts = gdf[gdf["prot_short"].notna() & (gdf["prot_short"] != "") & (gdf["prot_short"] != "nan")].groupby("prot_short").size()
+        multi_keys = set(prot_counts[prot_counts > 1].index)
         ch_g = ch23_m[ch23_m["GENE"] == g].copy()
         ch_g["gnomad_af_raw"] = ch_g["PROTEIN_CHANGE"].astype(str).map(prot_max_af)
         ch_g["gnomad_popmax_raw"] = ch_g["PROTEIN_CHANGE"].astype(str).map(prot_max_popmax)
+        ch_g["gnomad_popmax_min"] = ch_g["PROTEIN_CHANGE"].astype(str).map(prot_min_popmax)
         matched = ch_g[ch_g["gnomad_af_raw"].notna()]
         n_m = len(ch_g)
         n_matched = len(matched)
+        n_multi_key = int(matched["PROTEIN_CHANGE"].astype(str).isin(multi_keys).sum())
         n_unmatched = n_m - n_matched
         n_splice = int(ch_g["PROTEIN_CHANGE"].astype(str).str.contains("splice", case=False, na=False).sum())
         ev_glob_m = int((matched["gnomad_af_raw"] < 0.001).sum())
         ev_pop_m = int((matched["gnomad_popmax_raw"] < 0.001).sum())
+        ev_pop_min_m = int((matched["gnomad_popmax_min"] < 0.001).sum())
         gc_mat = gc[anc_cols].apply(pd.to_numeric, errors="coerce")
         gc_gaf = pd.to_numeric(gc["AF_PASS"], errors="coerce")
         n_strict_disc = int(((gc_gaf < 0.001) & (gc_mat.max(axis=1) >= 0.001)).sum())
@@ -915,6 +997,7 @@ def main() -> None:
             "n_msk_ch23_muts": n_m,
             "matched_hgvsp_k": n_matched,
             "matched_hgvsp_pct": round(100.0 * n_matched / max(1, n_m), 1),
+            "matched_multi_allele_key_k": n_multi_key,
             "unmatched_k": n_unmatched,
             "n_splice_no_hgvsp": n_splice,
             "max_matched_global_af": round(float(matched["gnomad_af_raw"].max()), 6) if n_matched else 0.0,
@@ -922,6 +1005,7 @@ def main() -> None:
             "matched_evade_global_lt_0_1pct_pct": round(100.0 * ev_glob_m / max(1, n_matched), 2),
             "matched_evade_popmax_lt_0_1pct_k": ev_pop_m,
             "matched_evade_popmax_lt_0_1pct_pct": round(100.0 * ev_pop_m / max(1, n_matched), 2),
+            "matched_evade_popmax_min_k": ev_pop_min_m,
             "popmax_flagged_ge_0_1pct_k": n_matched - ev_pop_m,
         }
 
@@ -986,8 +1070,9 @@ def main() -> None:
     c20_plat[["PATIENT_ID", "any_ddr", "age_10y", "is_male", "ever_smoker", "tx_carboplatin", "tx_cisplatin", "tx_oxaliplatin", "tx_alkylating", "xrt_t1", "xrt_t2", "xrt_t3", "lin_grp"]].to_csv(R_IN_DIR / "msk_ch20_plat_xrt.csv", index=False)
 
     master = {
-        "study_id": "pancancer_clonal_hematopoiesis_tumor_only_audit",
-        "version": "1.0",
+        "study_id": "Article64_v3.2_Rev1_GenomeMedicine",
+        "version": "v3.2",
+        "target_journal": "Genome Medicine",
         "inventory": inventory,
         "separate_max_bug_audit": bug_audit,
         "blood_vaf_penetration_strata": blood_vaf_strata,
@@ -1007,7 +1092,7 @@ def main() -> None:
     }
     out_p = RES_DIR / "master_results.json"
     out_p.write_text(json.dumps(master, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\n[DONE final Rev 1] Saved {out_p} ({out_p.stat().st_size / 1e3:.1f} KB)")
+    print(f"\n[DONE v3.2 Rev 1] Saved {out_p} ({out_p.stat().st_size / 1e3:.1f} KB)")
 
 
 if __name__ == "__main__":
