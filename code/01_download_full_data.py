@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Article 64 (P18) — Stage 1A: Download 100% REAL Open Multi-Cohort Data & Lock SHA-256.
+Download Public Multi-Cohort Clinical-Genomic Data & Lock SHA-256 Checksums.
 Cohorts (8 clinical-genomic cohorts + gnomAD v4.1 strict QC-PASS population reference):
   Institutional Discovery Layer (strictly reconciled by patient ID; NEVER cross-validated externally):
     1. msk_ch_2023 (42,714 pts; blood-confirmed CHIP with paired normalAltCount/Ref & tumorAltCount/Ref!)
     2. msk_ch_2020 (24,146 pts; granular pre-sequencing AGE, PLATINUM/ALKYLATOR/XRT/TOPO/ANTHRACYCLINE/TAXANE/IO)
     3. msk_impact_50k_2026 (48,179 pts / 54,331 matched tumor-normal samples; true somatic + VAFs)
-  100% Non-MSK External Validation Layer:
+  Non-MSK Background Somatic-Gene Prevalence Context Layer:
     4. 32 TCGA PanCanAtlas 2018 studies (10,953 pts; matched tumor-normal WES + NCI GDC ABSOLUTE purity)
     5. pan_origimed_2020 (10,194 Chinese matched tumor-normal solid tumors; 100% TUMOR_PURTITY; PPM1D=0 panel exclusion)
     6. pancan_pcawg_2020 (2,583 pts; matched WGS)
@@ -35,7 +35,7 @@ VER_DIR.mkdir(parents=True, exist_ok=True)
 
 CBIO = "https://www.cbioportal.org/api"
 SESSION = requests.Session()
-SESSION.headers.update({"Accept": "application/json", "User-Agent": "Antigravity-P18-CHIP-Audit/1.0"})
+SESSION.headers.update({"Accept": "application/json", "User-Agent": "PanCancer-CHIP-Audit/1.0"})
 
 GENES_10 = {
     "DNMT3A": 1788,
@@ -350,7 +350,7 @@ def write_checksums() -> None:
 
 
 def main() -> None:
-    manifest = {"study": "Article 64 (P18) Pan-Cancer CHIP Tumor-Only Contamination Audit", "cohorts": {}}
+    manifest = {"study": "Pan-Cancer Clonal Hematopoiesis Tumor-Only Benchmarking Audit", "cohorts": {}}
     studies = [
         ("msk_ch_2023", "msk_ch_2023"),
         ("msk_ch_2020", "msk_ch_2020"),
