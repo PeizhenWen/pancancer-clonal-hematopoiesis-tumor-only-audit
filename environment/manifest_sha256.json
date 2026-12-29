@@ -5,33 +5,33 @@
   "files": [
     {
       "path": "code/01_download_full_data.py",
-      "bytes": 16750,
-      "sha256": "ff6038b5ae8dc35e5c8a7253ebed376de0ffa90b06cac675f9e1b1037e2f83fb"
+      "bytes": 16749,
+      "sha256": "1b444e2b100fbf7856f92b140cea56ddbcfee4df6db59377780495a86bf5428b"
     },
     {
       "path": "code/02_analyze_p18.py",
-      "bytes": 61784,
-      "sha256": "e5848fecbd86888f56218b36828896f312ddbc7ec9921a74b2d0f435f6bc1dc3"
+      "bytes": 102426,
+      "sha256": "ed7685465a0148131a950ce4e8d716c87e8b24959d906ee61571611a3ba76cf9"
     },
     {
       "path": "code/02b_r_p18_verify.R",
-      "bytes": 7219,
-      "sha256": "d13c6d1c2c0f2e8e3bcc23c8de57f098d0c79fa32557ee9b093e04c03cc561d7"
+      "bytes": 13056,
+      "sha256": "154ee0394f993fa4b4355a50aea1d8ae7cc3828d5b580527808f374524e60461"
     },
     {
       "path": "code/02c_merge_r_parity.py",
-      "bytes": 6395,
-      "sha256": "0c36bfcf17ad385f9dac59d07a11715798e37cecb2b2407a52fce56d092b77c5"
+      "bytes": 8090,
+      "sha256": "6dddd842c57c60c9e3e87cee62e6b82a281a211bec5c2a0f66e3c0ee71f08989"
     },
     {
       "path": "code/04_make_figures.py",
-      "bytes": 27437,
-      "sha256": "3ceeb4e2064863a0297426b93ed0742a3336293b3a2daaa241a775c9d48e3c1e"
+      "bytes": 36380,
+      "sha256": "d1f8b2862e107a293c2bf3d1fed346e1b14623f1334fbc9866b7d11ea252c55a"
     },
     {
       "path": "results/master_results.json",
-      "bytes": 204410,
-      "sha256": "2be18e2648311be6f1d9bd62b8be49433515a27827804e944466cfc5cb923c43"
+      "bytes": 391172,
+      "sha256": "e8efd3ef9767c4c5f058e9101aeb1014e916aa238ca9b79bcf46e1912da9aa6d"
     },
     {
       "path": "results/plasma_wbc_benchmarks.csv",
@@ -40,8 +40,8 @@
     },
     {
       "path": "results/r_p18_verification.json",
-      "bytes": 11062,
-      "sha256": "a0925067a13e403e200264b4406d79edfbe80fa64fcfe8c6fd332f3d04e8e331"
+      "bytes": 12571,
+      "sha256": "e5dd9051b40be1bff0b5036115341258a20a80a507ee068f177de03fc17d48d2"
     }
   ]
 }

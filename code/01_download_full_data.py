@@ -35,7 +35,7 @@ VER_DIR.mkdir(parents=True, exist_ok=True)
 
 CBIO = "https://www.cbioportal.org/api"
 SESSION = requests.Session()
-SESSION.headers.update({"Accept": "application/json", "User-Agent": "AcademicResearch-CHIP-Audit/1.0"})
+SESSION.headers.update({"Accept": "application/json", "User-Agent": "Antigravity-P18-CHIP-Audit/1.0"})
 
 GENES_10 = {
     "DNMT3A": 1788,

@@ -120,6 +120,86 @@
     "se": 0.0322,
     "p": 0.0117
   },
+  "firth_tissue_ddr_plat": {
+    "est": 3.3268,
+    "ci_lo": 1.7771,
+    "ci_hi": 6.3459,
+    "coef": 1.202,
+    "se": 0.3114,
+    "p": 0.0002
+  },
+  "firth_tissue_ddr_doct_plat": {
+    "est": 2.9015,
+    "ci_lo": 1.5177,
+    "ci_hi": 5.6034,
+    "coef": 1.0652,
+    "se": 0.3192,
+    "p": 0.0013
+  },
+  "firth_carrier_ddr_plat": {
+    "est": 1.303,
+    "ci_lo": 0.6596,
+    "ci_hi": 2.6298,
+    "coef": 0.2647,
+    "se": 0.3467,
+    "p": 0.4488
+  },
+  "firth_tissue_tier1_plat": {
+    "est": 3.9369,
+    "ci_lo": 1.8148,
+    "ci_hi": 8.8976,
+    "coef": 1.3704,
+    "se": 0.3836,
+    "p": 0.0005
+  },
+  "prespec5_tissue_ddr_glm_plat": {
+    "est": 3.2775,
+    "ci_lo": 1.8247,
+    "ci_hi": 5.8872,
+    "coef": 1.1871,
+    "se": 0.2988,
+    "p": 0.0001
+  },
+  "prespec5_tissue_ddr_firth_plat": {
+    "est": 3.2287,
+    "ci_lo": 1.8239,
+    "ci_hi": 5.8493,
+    "coef": 1.1721,
+    "se": 0.2861,
+    "p": 0.0001
+  },
+  "ipw_blood_ddr_plat": {
+    "est": 3.0785,
+    "ci_lo": 2.3777,
+    "ci_hi": 3.9858,
+    "coef": 1.1244,
+    "se": 0.1318,
+    "p": 1.4363e-17
+  },
+  "ipw_tissue_ddr_plat": {
+    "est": 3.2773,
+    "ci_lo": 1.6256,
+    "ci_hi": 6.6074,
+    "coef": 1.187,
+    "se": 0.3577,
+    "p": 0.0009
+  },
+  "ipw_carrier_ddr_plat": {
+    "est": 1.2546,
+    "ci_lo": 0.5781,
+    "ci_hi": 2.7227,
+    "coef": 0.2268,
+    "se": 0.3953,
+    "p": 0.5662
+  },
+  "ipw_tissue_tier1_plat": {
+    "est": 4.304,
+    "ci_lo": 1.8399,
+    "ci_hi": 10.0679,
+    "coef": 1.4595,
+    "se": 0.4336,
+    "p": 0.0008
+  },
   "blood_cls_plat": {
     "est": 1.0676,
     "ci_lo": 0.9036,
